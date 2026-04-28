@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SMK 1 SINDANG | Ngoding & Teknologi</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;  /* sistem geser bawah / smooth scroll */
+            overflow-x: hidden;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* layout utama */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(0px);
+        }
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2b3d, #1e4a76);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo p {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #3b82f6;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e293b;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section dengan foto kartun anak sekolah */
+        .hero {
+            padding: 70px 0 50px;
+            background: linear-gradient(120deg, #eef2ff 0%, #ffffff 100%);
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .hero-text {
+            flex: 1.2;
+        }
+        .hero-text .badge {
+            background: #dbeafe;
+            color: #1e40af;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .hero-text h1 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #334155;
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(59,130,246,0.3);
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            border: 2px solid #3b82f6;
+            color: #3b82f6;
+            padding: 10px 26px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: white;
+        }
+        /* kartun anak sekolah (ilustrasi) */
+        .hero-illustration {
+            flex: 1;
+            text-align: center;
+            background: #fff9e8;
+            border-radius: 60px 60px 60px 30px;
+            padding: 20px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .hero-illustration img {
+            max-width: 100%;
+            width: 320px;
+            filter: drop-shadow(8px 12px 14px rgba(0,0,0,0.1));
+        }
+        .cartoon-caption {
+            margin-top: 12px;
+            font-weight: 500;
+            background: #fef9c3;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        /* about section dan program */
+        .section {
+            padding: 70px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+        .section-sub {
+            text-align: center;
+            color: #475569;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            font-size: 1.05rem;
+        }
+
+        /* card coding stack */
+        .coding-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .card-code {
+            background: white;
+            border-radius: 32px;
+            padding: 30px 25px;
+            flex: 1 1 280px;
+            box-shadow: 0 12px 24px -10px rgba(0,0,0,0.08);
+            transition: 0.25s ease;
+            text-align: center;
+            border: 1px solid #eef2ff;
+        }
+        .card-code:hover {
+            transform: translateY(-8px);
+            border-color: #b9d0fa;
+        }
+        .card-code i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .card-code h3 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .card-code p {
+            color: #475569;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .tech-tag {
+            background: #eef2ff;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .fa-python { color: #3776AB; }
+        .fa-js { color: #F7DF1E; text-shadow: 1px 1px 0 #000; }
+        .fa-database { color: #4479A1; }
+        .fa-laptop-code { color: #0f2b3d; }
+
+        /* sistem geser bawah (penjelasan scrolling) */
+        .scroll-info {
+            background: #1e293b;
+            color: white;
+            border-radius: 48px;
+            padding: 20px 30px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .scroll-info span {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .scroll-info i {
+            font-size: 1.5rem;
+            animation: bounce 1.5s infinite;
+        }
+        @keyframes bounce {
+            0%,100%{ transform: translateY(0); }
+            50%{ transform: translateY(6px); }
+        }
+
+        /* jurusan unggulan */
+        .jurusan-list {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .jurusan-item {
+            background: white;
+            border-radius: 28px;
+            padding: 25px 20px;
+            width: 260px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .jurusan-item i {
+            font-size: 2.2rem;
+            background: #e0f2fe;
+            padding: 16px;
+            border-radius: 60px;
+            color: #0284c7;
+        }
+
+        /* footer */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .footer-logo h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c084fc, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .social i {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            font-size: 0.85rem;
+        }
+
+        /* responsive */
+        @media (max-width: 800px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+                padding: 20px 0;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .hero-text p {
+                max-width: 100%;
+            }
+            .hero-grid {
+                flex-direction: column-reverse;
+            }
+            .scroll-info {
+                justify-content: center;
+                text-align: center;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        /* gambar kartun dibuat responsif */
+        @media (max-width: 500px) {
+            .hero-illustration img {
+                width: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="container">
+        <div class="nav-flex">
+            <div class="logo">
+                <h1>SMK 1 SINDANG</h1>
+                <p>#NgodingFuture</p>
+            </div>
+            <div class="menu-icon" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#coding">Ngoding</a></li>
+                <li><a href="#jurusan">Jurusan</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Home / Hero dengan foto kartun anak sekolah -->
+<section id="home">
+    <div class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <div class="badge"><i class="fas fa-graduation-cap"></i> Sekolah Inovasi Digital</div>
+                    <h1>SMK Pusat Keunggulan<br>Bidang Programming</h1>
+                    <p>Belajar ngoding dengan sistem Python, JavaScript, dan teknologi terkini. Siapkan karirmu di era digital bersama SMK 1 SINDANG.</p>
+                    <div class="btn-group">
+                        <a href="#coding" class="btn-primary"><i class="fas fa-code"></i> Mulai Ngoding</a>
+                        <a href="#tentang" class="btn-outline">Eksplorasi</a>
+                    </div>
+                </div>
+                <div class="hero-illustration">
+                    <!-- Foto kartun anak sekolah (ilustrasi vektor kartun) -->
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Karakter anak sekolah kartun" style="width: 260px;">
+                    <div class="cartoon-caption">
+                        <i class="fas fa-laugh-beam"></i> Generasi Kreatif & Inovatif
+                    </div>
+                    <!-- tambahan gambar pendukung agar lebih menarik (kartun) -->
+                    <div style="margin-top: 6px; font-size: 2rem;">📚💻✨</div>
+                </div>
+            </div>
+            <!-- indikator geser bawah (sistem scroll halus) -->
+            <div class="scroll-info">
+                <span><i class="fas fa-arrow-down"></i> Geser ke bawah untuk eksplorasi lebih lanjut tentang ngoding</span>
+                <i class="fas fa-mouse"></i>
+                <span style="font-size: 0.8rem;">sistem geser bawah • smooth scroll</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pengenalan tentang Ngoding (Python, JavaScript, dll) -->
+<section id="tentang" class="section">
+    <div class="container">
+        <h2 class="section-title">🌟 Kenapa Belajar Coding di SMK 1 SINDANG?</h2>
+        <div class="section-sub">
+            Kami mengintegrasikan kurikulum berbasis proyek dengan teknologi populer industri. Dari Python hingga JavaScript, bangun aplikasi dan website modern.
+        </div>
+        <div class="coding-grid">
+            <div class="card-code">
+                <i class="fab fa-python fa-3x"></i>
+                <h3>Python</h3>
+                <p>Data science, AI, backend development dengan Django/Flask. Mudah dipelajari dan powerful.</p>
+                <div class="tech-tag">#PythonExpert</div>
+            </div>
+            <div class="card-code">
+                <i class="fab fa-js fa-3x"></i>
+                <h3>JavaScript</h3>
+                <p>Frontend interaktif, Node.js backend, dan framework React/Vue. Jantung web modern.</p>
+                <div class="tech-tag">#FullStackJS</div>
+            </div>
+            <div class="card-code">
+                <i class="fas fa-database fa-3x"></i>
+                <h3>Database & API</h3>
+                <p>MySQL, PostgreSQL, REST API, GraphQL. Integrasi data pada aplikasi skala besar.</p>
+                <div class="tech-tag">#BackendLogic</div>
+            </div>
+            <div class="card-code">
+                <i class="fas fa-laptop-code fa-3x"></i>
+                <h3>DevOps & Tools</h3>
+                <p>Git, Docker, deployment cloud. Siapkan proyekmu sampai production.</p>
+                <div class="tech-tag">#CI/CD</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Detail sistem stack: Python, JavaScript dll plus penjelasan ekstensif -->
+<section id="coding" class="section" style="background: #f1f5f9;">
+    <div class="container">
+        <h2 class="section-title">⚙️ Ekosistem Ngoding: Python + JavaScript & Framework</h2>
+        <div class="section-sub">
+            Di SMK 1 SINDANG, siswa tidak hanya menghafal syntax tetapi membangun solusi nyata. Berikut peta belajar kami.
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin-bottom: 20px;">
+            <div style="background: white; border-radius: 32px; padding: 28px; flex:1; min-width: 260px;">
+                <i class="fab fa-python" style="font-size: 2.5rem; color:#3776AB;"></i>
+                <h3 style="margin: 15px 0 10px;">Python Ecosystem</h3>
+                <ul style="margin-left: 20px; color: #334155;">
+                    <li>Dasar algoritma & OOP</li>
+                    <li>Web scraping & automation</li>
+                    <li>Flask/Django (Backend)</li>
+                    <li>Data Analysis (Pandas, NumPy)</li>
+                </ul>
+            </div>
+            <div style="background: white; border-radius: 32px; padding: 28px; flex:1; min-width: 260px;">
+                <i class="fab fa-js" style="font-size: 2.5rem; color:#F7DF1E;"></i>
+                <h3 style="margin: 15px 0 10px;">JavaScript & Frontend/Backend</h3>
+                <ul style="margin-left: 20px; color: #334155;">
+                    <li>ES6+, Async/Await</li>
+                    <li>React.js untuk UI dinamis</li>
+                    <li>Node.js + Express (Backend)</li>
+                    <li>MongoDB / Firebase</li>
+                </ul>
+            </div>
+            <div style="background: white; border-radius: 32px; padding: 28px; flex:1; min-width: 260px;">
+                <i class="fas fa-cloud-upload-alt" style="font-size: 2.5rem; color:#0f2b3d;"></i>
+                <h3 style="margin: 15px 0 10px;">Project Based Learning</h3>
+                <ul style="margin-left: 20px; color: #334155;">
+                    <li>Aplikasi cuaca (JavaScript)</li>
+                    <li>Data Dashboard (Python)</li>
+                    <li>Website Sekolah & E-learning</li>
+                    <li>Game interaktif dengan Canvas</li>
+                </ul>
+            </div>
+        </div>
+        <!-- tambahan tentang sistem ngoding dengan penjelasan lebih dalam -->
+        <div style="background: #ffffffd9; border-radius: 36px; padding: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); margin-top: 20px;">
+            <h3 style="display: flex; gap: 12px; align-items: center;"><i class="fas fa-chalkboard-user"></i> Metode Ngoding Modern</h3>
+            <p style="margin-top: 14px; line-height: 1.6;">Kami mengusung <strong>sistem pembelajaran berbasis proyek dan coding review</strong>. Setiap semester, siswa membuat portofolio nyata menggunakan Python (back-end) serta JavaScript (front-end/ fullstack). Dengan bimbingan mentor industri, kolaborasi GitHub, dan workshop rutin, lulusan SMK 1 SINDANG siap bersaing di dunia kerja maupun wirausaha digital.</p>
+            <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <span class="tech-tag"><i class="fab fa-github"></i> Git Workflow</span>
+                <span class="tech-tag"><i class="fas fa-mobile-alt"></i> Responsive Design</span>
+                <span class="tech-tag"><i class="fas fa-robot"></i> AI Basics (Python)</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Jurusan unggulan & tambahan gambar kartun kedua supaya lebih ceria -->
+<section id="jurusan" class="section">
+    <div class="container">
+        <h2 class="section-title">🎓 Kompetisi Keahlian</h2>
+        <div class="section-sub">
+            Program unggulan yang mencetak talenta digital handal, siap kerja dan berinovasi.
+        </div>
+        <div class="jurusan-list">
+            <div class="jurusan-item">
+                <i class="fas fa-code"></i>
+                <h3>RPL</h3>
+                <p>Rekayasa Perangkat Lunak. Fokus web, mobile, dan software development.</p>
+            </div>
+            <div class="jurusan-item">
+                <i class="fas fa-chart-line"></i>
+                <h3>DKV + Animasi</h3>
+                <p>Desain komunikasi visual & animasi pendukung UI/UX.</p>
+            </div>
+            <div class="jurusan-item">
+                <i class="fas fa-network-wired"></i>
+                <h3>TKJ</h3>
+                <p>Teknik Komputer Jaringan & infrastruktur cloud.</p>
+            </div>
+        </div>
+        <!-- tambahan kartun anak sekolah lagi biar meriah -->
+        <div style="display: flex; justify-content: center; gap: 20px; margin-top: 50px; flex-wrap: wrap;">
+            <img src="https://cdn-icons-png.flaticon.com/512/1995/1995572.png" alt="kartun coding" width="70">
+            <img src="https://cdn-icons-png.flaticon.com/512/2942/2942789.png" alt="kartu
